@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Connectik</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 50px;
+        }
+
+        .contact-form {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .contact-info-card {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .contact-form h2,
+        .contact-info-card h2 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-method .icon {
+            font-size: 40px;
+            margin: 0;
+        }
+
+        .contact-method-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-method-info p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        .contact-method-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-method-info a:hover {
+            color: var(--primary-color);
+        }
+
+        .horaires {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(126, 200, 80, 0.1);
+            border: 1px solid var(--secondary-color);
+            border-radius: 15px;
+        }
+
+        .horaires h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .horaires p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tunnel3d"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo">Connectik</div>
+            <div class="logo-subtitle">Réparateur Techphone/PC</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="services.html">Services & Tarifs</a></li>
+            <li><a href="reparations.html">Réparations</a></li>
+            <li><a href="about.html">À Propos</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section class="hero">
+            <h1 class="glitch" data-text="CONTACTEZ-NOUS">CONTACTEZ-NOUS</h1>
+            <p class="subtitle">Une question ? Un appareil à réparer ?</p>
+        </section>
+
+        <div class="contact-container">
+            <!-- Formulaire -->
+            <div class="contact-form">
+                <h2>Demande de devis</h2>
+                <form action="mailto koriosouf@hormail.fr" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="device">Type d'appareil</label>
+                        <select id="device" name="device">
+                            <option value="">-- Sélectionnez --</option>
+                            <option value="telephone">Téléphone</option>
+                            <option value="tablette">Tablette</option>
+                            <option value="pc-portable">PC Portable</option>
+                            <option value="pc-fixe">PC Fixe</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Décrivez votre problème *</label>
+                        <textarea id="message" name="message" required placeholder="Exemple : Écran cassé, ordinateur lent, problème de démarrage..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Envoyer la demande</button>
+                </form>
+            </div>
+
+            <!-- Informations de contact -->
+            <div class="contact-info-card">
+                <h2>Coordonnées</h2>
+
+                <div class="contact-method">
+                    <div class="icon">📞</div>
+                    <div class="contact-method-info">
+                        <h3>Téléphone</h3>
+                        <p><a href="tel:0775794325">07 75 79 43 25</a></p>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.6);">Appelez-moi pour un diagnostic rapide</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="icon">✉️</div>
+                    <div class="contact-method-info">
+                        <h3>Email</h3>
+                        <p><a href="mailto:koriosouf@hotmail.fr">koriosouf@hotmail.fr</a></p>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.6);">Réponse sous 24h</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="icon">📍</div>
+                    <div class="contact-method-info">
+                        <h3>Localisation</h3>
+                        <p>Istres et environs</p>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.6);">Intervention à domicile possible</p>
+                    </div>
+                </div>
+
+                <div class="horaires">
+                    <h3>Disponibilités</h3>
+                    <p>Sur rendez-vous<br>
+                    Du lundi au samedi<br>
+                    Contactez-moi pour fixer un rendez-vous</p>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center; padding: 20px; background: rgba(212, 175, 55, 0.1); border-radius: 15px;">
+                    <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 10px;">
+                        ⚡ Diagnostic gratuit
+                    </p>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 14px;">
+                        Contactez-moi pour une évaluation gratuite de votre appareil avant toute intervention
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Connectik - Tous droits réservés</p>
+        <p>Istres | 07 75 79 43 25 | koriosouf@hotmail.fr</p>
+    </footer>
+
+    <div class="particles" id="particles"></div>
+
+    <script src="../js/tunnel3d.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Tarifs - Connectik</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tarifs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tarif-card {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .tarif-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .tarif-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .tarif-header h3 {
+            font-size: 28px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .tarif-header .device-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .tarif-details {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tarif-details li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .tarif-details li:last-child {
+            border-bottom: none;
+        }
+
+        .tarif-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .tarif-note {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .systems-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .system-badge {
+            padding: 8px 15px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tunnel3d"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo">Connectik</div>
+            <div class="logo-subtitle">Réparateur Techphone/PC</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="services.html" class="active">Services & Tarifs</a></li>
+            <li><a href="reparations.html">Réparations</a></li>
+            <li><a href="about.html">À Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section class="hero">
+            <h1 class="glitch" data-text="NOS TARIFS">NOS TARIFS</h1>
+            <p class="subtitle">Transparence et prix compétitifs</p>
+        </section>
+
+        <div class="tarifs-grid">
+            <!-- Téléphones -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">📱</div>
+                    <h3>Réparation Téléphones</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        <strong>Main d'œuvre</strong><br>
+                        <span class="tarif-price">30€</span> si vous fournissez la pièce
+                    </li>
+                    <li>
+                        <strong>Réparation complète</strong><br>
+                        <span class="tarif-price">Pièce + 30€</span><br>
+                        <span class="tarif-note">Délai : 2 à 3 jours (temps de livraison)</span>
+                    </li>
+                </ul>
+                <div class="systems-list">
+                    <span class="system-badge">Android</span>
+                    <span class="system-badge">iOS</span>
+                    <span class="system-badge">Toutes marques</span>
+                </div>
+            </div>
+
+            <!-- Tablettes -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">📲</div>
+                    <h3>Réparation Tablettes</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        <strong>Main d'œuvre</strong><br>
+                        <span class="tarif-price">30€</span> si vous fournissez la pièce
+                    </li>
+                    <li>
+                        <strong>Réparation complète</strong><br>
+                        <span class="tarif-price">Pièce + 30€</span><br>
+                        <span class="tarif-note">Délai : 2 à 3 jours (temps de livraison)</span>
+                    </li>
+                </ul>
+                <div class="systems-list">
+                    <span class="system-badge">Android</span>
+                    <span class="system-badge">iOS/iPad</span>
+                    <span class="system-badge">Windows</span>
+                </div>
+            </div>
+
+            <!-- PC - Système -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">💻</div>
+                    <h3>Réparation PC (Système)</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        <strong>Main d'œuvre système</strong><br>
+                        <span class="tarif-price">30€</span>
+                    </li>
+                    <li>
+                        Dépannage logiciel<br>
+                        Installation système<br>
+                        Nettoyage virus<br>
+                        Optimisation
+                    </li>
+                </ul>
+                <div class="systems-list">
+                    <span class="system-badge">Windows</span>
+                    <span class="system-badge">macOS</span>
+                    <span class="system-badge">Linux</span>
+                </div>
+            </div>
+
+            <!-- PC - Matériel -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">🔧</div>
+                    <h3>Réparation PC (Matériel)</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        <strong>Main d'œuvre matériel</strong><br>
+                        <span class="tarif-price">30€</span> si vous fournissez la pièce
+                    </li>
+                    <li>
+                        <strong>Réparation complète</strong><br>
+                        <span class="tarif-price">Pièce +30€</span><br>
+                        <span class="tarif-note">Délai : 3 à 5 jours (temps de livraison)</span>
+                    </li>
+                </ul>
+                <div class="systems-list">
+                    <span class="system-badge">PC fixe</span>
+                    <span class="system-badge">PC portable</span>
+                </div>
+            </div>
+
+            <!-- Intervention domicile -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">🏠</div>
+                    <h3>Intervention à Domicile</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        <strong>Déplacement inclus</strong><br>
+                        Nous venons chez vous
+                    </li>
+                    <li>
+                        <strong>Sur devis</strong><br>
+                        Contactez-nous pour un devis gratuit
+                    </li>
+                    <li>
+                        Installation<br>
+                        Configuration<br>
+                        Dépannage sur place
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Autres services -->
+            <div class="tarif-card">
+                <div class="tarif-header">
+                    <div class="device-icon">⚙️</div>
+                    <h3>Autres Services</h3>
+                </div>
+                <ul class="tarif-details">
+                    <li>
+                        Installation logiciels<br>
+                        Configuration réseau<br>
+                        Récupération de données
+                    </li>
+                    <li>
+                        <strong>Sur devis</strong><br>
+                        Selon la complexité
+                    </li>
+                    <li>
+                        Conseils personnalisés<br>
+                        Formation utilisation
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="info-card">
+                <h2>Informations importantes</h2>
+                <ul class="advantages">
+                    <li>📋 <strong>Diagnostic gratuit</strong> - Nous évaluons votre appareil avant toute intervention</li>
+                    <li>⏱️ <strong>Délais respectés</strong> - Pièces commandées sous 2-5 jours selon disponibilité</li>
+                    <li>🔧 <strong>Vous avez la pièce ?</strong> - Tarif main d'œuvre uniquement (30€ téléphone, 50€ PC)</li>
+                    <li>💰 <strong>Devis transparent</strong> - Prix annoncé avant intervention, aucune surprise</li>
+                    <li>📞 <strong>Contact rapide</strong> - Appelez-nous au 07 75 79 43 25 pour plus d'informations</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Connectik - Tous droits réservés</p>
+        <p>Istres | 07 75 79 43 25 | koriosouf@hotmail.fr</p>
+    </footer>
+
+    <div class="particles" id="particles"></div>
+
+    <script src="../js/tunnel3d.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>
